@@ -16,7 +16,6 @@ public class Main {
 
         try {
             Connection connection = Conexao.getIntancia().connection();
-            System.out.println("Banco Conectado\n**************");
         } catch (Exception ex) {
             System.out.println("Erro ao conecatar no banco!");
             ex.printStackTrace();
@@ -31,7 +30,6 @@ public class Main {
             if (nome.equalsIgnoreCase("sair")) {
                 break;
             }
-
 
             try {
                 System.out.println("Idade:");

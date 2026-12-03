@@ -3,6 +3,8 @@ package Codigos;
 import Conexao.Conexao;
 
 import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class CodigosRepository {
 
@@ -14,8 +16,6 @@ public class CodigosRepository {
 
                 stmt.setString(1, codigo);
                 stmt.executeUpdate();
-
-                System.out.println("Codigo inserido com sucesso!");
 
             } catch (SQLException ex) {
                 System.out.println("Erro ao Inserir o codigo");
@@ -69,6 +69,26 @@ public class CodigosRepository {
                 ex.printStackTrace();
                 return false;
             }
+        }
+
+        public List<String> listarLivres() {
+            String sql = "SELECT codigo FROM codigos WHERE validado = false ORDER BY id";
+
+            List<String> livres = new ArrayList<>();
+
+            try(PreparedStatement stmt = connection.prepareStatement(sql)) {
+                ResultSet rs = stmt.executeQuery();
+
+                while (rs.next()) {
+
+                    livres.add(rs.getString("codigo"));
+
+                }
+            } catch (SQLException ex) {
+                System.out.println("Erro ao listar codigos livres");
+                ex.printStackTrace();
+            }
+            return livres;
         }
 
 
